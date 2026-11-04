@@ -16,7 +16,7 @@
 <meta property="og:title" content="Hourlo · Holen Sie sich die Stunden Ihres Teams zurück">
 <meta property="og:description" content="Ein Gespräch findet die Büroarbeit, die Ihre Woche frisst. Ein Plan auf zwei Seiten in Stunden und Euro, dann der erste Helfer in Ihren eigenen Programmen.">
 <meta property="og:image" content="https://hourlo.co/og-image.png">
-<!-- seo:start (written by scripts/hourlo_site_seo.py, edit there) -->
+<!-- seo:start (written by scripts/site_seo.py, edit .claude/skills/site-seo/sites/hourlo.json) -->
 <link rel="alternate" hreflang="en" href="https://hourlo.co/">
 <link rel="alternate" hreflang="de" href="https://hourlo.co/de/">
 <link rel="alternate" hreflang="x-default" href="https://hourlo.co/">
@@ -166,315 +166,8 @@
 </script>
 <!-- seo:end -->
 <meta name="twitter:card" content="summary_large_image">
-<style>
-/* Layout: direction A "Stopwatch". A sticky bar, then full-width bands that alternate white and light grey; content sits in a 1120px column. Rules: outputs/ai-biz/hourlo/design-research/DESIGN.md */
-@font-face { font-family: "Geist"; src: url("/fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-:root {
-  --bg: #FFFFFF; --band: #F6F7F9; --surface: #FFFFFF; --ink: #12151B; --muted: #5F6672; --line: #E3E6EB;
-  --accent: #2B59C3; --accent-ink: #FFFFFF; --accent-soft: #E7EDFA; --ok: #1F7A4D;
-  --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --r: 10px; --gut: 24px;
-  --night: #0A0D13; --night-card: #10141C; --night-ink: #ECEFF4; --night-muted: #8B95A7; --night-line: rgba(126, 162, 245, .10); --night-accent: #7EA2F5;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #0E1116; --band: #12161D; --surface: #161A21; --ink: #ECEFF4; --muted: #9AA3B2; --line: #262C36; --accent: #7EA2F5; --accent-ink: #0E1116; --accent-soft: #1B2740; --ok: #5BC08F; color-scheme: dark; }
-}
-:root[data-theme="dark"] { --bg: #0E1116; --band: #12161D; --surface: #161A21; --ink: #ECEFF4; --muted: #9AA3B2; --line: #262C36; --accent: #7EA2F5; --accent-ink: #0E1116; --accent-soft: #1B2740; --ok: #5BC08F; color-scheme: dark; }
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
-p { margin: 0; }
-a { color: var(--accent); }
-.in { max-width: 1120px; margin: 0 auto; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)); }
-.band { background: var(--band); }
-.sec { padding-block: 112px; }
-.sec-head { display: grid; gap: 12px; margin-bottom: 40px; max-width: 64ch; }
-.sec-head h2 { font-size: 32px; }
-.sec-head p { color: var(--muted); font-size: 18px; }
-.label { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.btn { display: inline-flex; align-items: center; gap: 8px; font: 500 15px/1 var(--sans); padding: 13px 18px; border-radius: var(--r); text-decoration: none; border: 1px solid transparent; cursor: pointer; }
-.btn.primary { background: var(--accent); color: var(--accent-ink); }
-.btn.primary:hover { filter: brightness(1.08); }
-.btn.ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
-.btn.ghost:hover { border-color: var(--muted); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-html[lang="en"] [data-l="de"], html[lang="de"] [data-l="en"] { display: none !important; }
-
-/* top bar */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 20; }
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.top .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
-.logo { color: var(--ink); line-height: 0; display: block; }
-.logo svg { height: 20px; width: auto; display: block; }
-.top nav { display: flex; align-items: center; gap: 22px; font-size: 14px; }
-.top nav a.link { color: var(--muted); text-decoration: none; }
-.top nav a.link:hover { color: var(--ink); }
-.lang { display: flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.lang button { font: 500 12px var(--mono); border: 0; background: transparent; color: var(--muted); padding: 7px 9px; cursor: pointer; }
-.lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.top .btn { padding: 9px 13px; font-size: 14px; }
-
-/* hero: "Night shift" (always dark, for every visitor) with the "Instrument" scan card. Its own night tokens on purpose. */
-.hero { position: relative; overflow: hidden; isolation: isolate; background: var(--night); color: var(--night-ink); padding-top: 96px; }
-.hero .in { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; align-items: center; padding-bottom: 88px; }
-.h-grid { position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(to right, var(--night-line) 1px, transparent 1px), linear-gradient(to bottom, var(--night-line) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(ellipse 85% 75% at 62% 42%, #000 35%, transparent 82%); mask-image: radial-gradient(ellipse 85% 75% at 62% 42%, #000 35%, transparent 82%); }
-.ray { position: absolute; z-index: -1; height: 1px; width: 160px; left: -160px; background: linear-gradient(90deg, transparent, var(--night-accent), transparent); animation: ray 6s linear infinite; }
-.ray.r1 { top: 144px; } .ray.r2 { top: 336px; animation-delay: 2.1s; animation-duration: 7.5s; } .ray.r3 { top: 480px; animation-delay: 3.8s; }
-@keyframes ray { to { left: 110%; } }
-.aura { position: absolute; z-index: -1; width: 560px; height: 560px; right: -80px; top: 46%; transform: translateY(-50%); background: radial-gradient(circle, rgba(43, 89, 195, .5), transparent 62%); filter: blur(28px); pointer-events: none; }
-.coord { position: absolute; font: 500 11px var(--mono); letter-spacing: .06em; color: var(--night-muted); opacity: .75; }
-.coord.c1 { top: 22px; left: max(var(--gut), env(safe-area-inset-left, 0px)); }
-.coord.c2 { top: 22px; right: max(var(--gut), env(safe-area-inset-right, 0px)); }
-.hero .eyebrow { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--night-accent); }
-.hero h1 { font-size: clamp(40px, 6vw, 66px); letter-spacing: -.04em; line-height: 1.02; margin: 14px 0 20px; }
-.hero h1 .w { display: inline-block; animation: wIn .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 85ms); }
-@keyframes wIn { from { opacity: 0; transform: translateY(14px); } }
-.hero .lead { font-size: 18px; color: var(--night-muted); max-width: 46ch; }
-.ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.hero .btn.primary { background: var(--night-accent); color: var(--night); }
-.hero .btn.ghost { background: transparent; color: var(--night-ink); border-color: rgba(236, 239, 244, .2); }
-.hero .btn.ghost:hover { border-color: rgba(236, 239, 244, .5); }
-.hero .fine { margin-top: 16px; font: 13px/1.5 var(--mono); color: var(--night-muted); }
-.hero :focus-visible { outline-color: var(--night-accent); }
-@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-.glass { position: relative; border-radius: var(--r); padding: 1px; min-width: 0; background: conic-gradient(from var(--ang), rgba(126, 162, 245, .14) 0 62%, var(--night-accent) 75%, rgba(126, 162, 245, .14) 88%); animation: rot 8s linear infinite, rise .9s .3s cubic-bezier(.2, .8, .2, 1) both; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .8); }
-@keyframes rot { to { --ang: 360deg; } }
-@keyframes rise { from { opacity: 0; transform: translateY(18px) scale(.98); } }
-.plan { position: relative; overflow: hidden; border-radius: calc(var(--r) - 1px); background: color-mix(in srgb, var(--night-card) 90%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 22px; display: grid; gap: 14px; }
-.plan .label { color: var(--night-muted); }
-.plan .ph { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.live { display: inline-flex; align-items: center; gap: 6px; font: 500 11px var(--mono); letter-spacing: .06em; color: #5BC08F; }
-.live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: blink 1.2s steps(2, start) infinite; }
-@keyframes blink { to { visibility: hidden; } }
-.plan .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px dashed rgba(236, 239, 244, .1); font-size: 15px; transition: opacity .4s, transform .4s; }
-.plan .row b { font: 500 16px var(--mono); color: var(--night-accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.plan.pending .row { opacity: .18; transform: translateX(-4px); }
-.plan .row.on { opacity: 1; transform: none; }
-.plan .tot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; }
-.plan .tot b { font: 500 28px var(--mono); font-variant-numeric: tabular-nums; }
-.plan .euro { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--night-muted); }
-.plan .euro b { font: 500 14px var(--mono); color: var(--night-ink); }
-.plan .status { font: 12px/1.4 var(--mono); color: var(--night-muted); min-height: 1.4em; }
-.plan .status::after { content: "▍"; margin-left: 2px; color: var(--night-accent); animation: blink 1s steps(2, start) infinite; }
-.plan .ex { font: 11px/1.5 var(--mono); color: var(--night-muted); }
-.beam { position: absolute; left: 0; right: 0; height: 64px; top: -70px; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(126, 162, 245, .08) 60%, rgba(126, 162, 245, .35) 97%, transparent); }
-.plan.scanning .beam { animation: sweep 2.8s cubic-bezier(.45, .05, .35, 1) forwards; }
-@keyframes sweep { to { top: 105%; } }
-/* industry ticker at the foot of the hero */
-.ticker { border-top: 1px solid var(--night-line); overflow: hidden; padding-block: 16px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.tk-track { display: flex; width: max-content; animation: tick 48s linear infinite; }
-.tk-group { display: flex; align-items: center; gap: 28px; padding-right: 28px; font: 500 13px var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--night-muted); white-space: nowrap; }
-.tk-group i { font-style: normal; color: var(--night-accent); }
-.ticker:hover .tk-track { animation-play-state: paused; }
-@keyframes tick { to { transform: translateX(-50%); } }
-
-/* problem + week */
-.week { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: grid; gap: 18px; }
-.week-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.seg button { font: 500 13px var(--sans); border: 0; background: transparent; color: var(--muted); padding: 8px 12px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.days { display: grid; gap: 8px; }
-.day { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 10px; align-items: center; }
-.day > span { font: 500 12px var(--mono); color: var(--muted); }
-.cells { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
-.cell { height: 22px; border-radius: 4px; background: var(--line); transition: background-color .35s ease, box-shadow .35s ease; }
-.cell.empty { background: transparent; border: 1px dashed var(--line); }
-.week.after .cell.h { background: var(--accent); }
-.week-foot { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: baseline; font-size: 14px; color: var(--muted); }
-.week-foot b { font: 600 22px var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
-.legend { display: flex; flex-wrap: wrap; gap: 16px; font: 12px var(--mono); color: var(--muted); }
-.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
-.problem { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
-.pains { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.pains li { display: grid; gap: 2px; padding-left: 16px; border-left: 2px solid var(--line); }
-.pains li b { font-weight: 600; }
-.pains li span { color: var(--muted); font-size: 15px; }
-
-/* industries */
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: grid; gap: 10px; align-content: start; min-width: 0; }
-.card h3 { font-size: 18px; letter-spacing: -.02em; }
-.card p, .card li { color: var(--muted); font-size: 15px; }
-.card .label { color: var(--accent); }
-
-/* what you get */
-.get { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
-.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: c; }
-.checks li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; counter-increment: c; }
-.checks li::before { content: counter(c, decimal-leading-zero); font: 500 13px/1.75 var(--mono); color: var(--accent); }
-.doc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: grid; gap: 14px; font-size: 14px; }
-.doc .bar2 { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
-.doc table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.doc th, .doc td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); }
-.doc th { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.doc td.n { font-family: var(--mono); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.doc .tbl { overflow-x: auto; }
-
-/* calculator */
-.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
-.calc .inputs { padding: 28px; display: grid; gap: 22px; }
-.calc label { display: grid; gap: 8px; font-size: 15px; }
-.calc .lv { display: flex; justify-content: space-between; gap: 12px; }
-.calc .lv b { font: 500 15px var(--mono); }
-.calc input[type=range] { width: 100%; accent-color: var(--accent); }
-.calc .result { background: var(--ink); color: var(--bg); padding: 28px; display: grid; gap: 18px; align-content: center; }
-.calc .result .big { font: 600 clamp(36px, 5vw, 52px)/1 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.calc .result p { opacity: .75; font-size: 15px; }
-.calc .result .hrs { font: 500 18px var(--mono); }
-
-/* steps */
-.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-.steps li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 10px; align-content: start; }
-.steps .when { font: 500 12px var(--mono); color: var(--accent); }
-.steps b { font-size: 16px; line-height: 1.3; }
-.steps p { font-size: 14px; color: var(--muted); }
-
-/* prices */
-.prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.price { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; display: grid; gap: 12px; align-content: start; }
-.price.main { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
-.price .amt { font: 600 40px/1 var(--mono); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.price .amt small { font: 500 15px var(--sans); color: var(--muted); letter-spacing: 0; }
-.price .amt s { font-size: 18px; color: var(--muted); font-weight: 400; }
-.price p { color: var(--muted); font-size: 15px; }
-.tag { justify-self: start; background: var(--accent-soft); color: var(--accent); font: 500 12px var(--mono); padding: 5px 9px; border-radius: var(--r); }
-.promise { margin-top: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 26px; display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; }
-.promise h3 { font-size: 22px; }
-.promise p { color: var(--muted); }
-.promise p + p { margin-top: 10px; }
-
-/* phone add-on */
-.phone { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-.wa { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 10px; max-width: 420px; justify-self: end; width: 100%; }
-.wa .msg { background: var(--band); border-radius: var(--r); padding: 14px; font-size: 14px; display: grid; gap: 4px; }
-.wa .msg b { font-weight: 600; }
-.wa .msg .meta { font: 11px var(--mono); color: var(--muted); }
-.wa .reply { justify-self: start; font: 500 13px var(--sans); color: var(--accent); border: 1px solid var(--line); border-radius: var(--r); padding: 7px 11px; }
-
-/* privacy */
-.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-
-/* about */
-.about { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: center; }
-.about img { width: 100%; max-width: 300px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r); display: block; background: var(--line); }
-.about .txt { display: grid; gap: 14px; max-width: 60ch; }
-.about .txt p { color: var(--muted); font-size: 17px; }
-.about .txt p:first-of-type { color: var(--ink); }
-.facts { display: flex; flex-wrap: wrap; gap: 8px; }
-.facts span { font: 500 12px var(--mono); border: 1px solid var(--line); border-radius: var(--r); padding: 5px 9px; color: var(--muted); }
-
-/* faq */
-.faq { display: grid; gap: 0; border-top: 1px solid var(--line); max-width: 820px; }
-.faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
-.faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font: 400 20px/1 var(--mono); color: var(--muted); }
-.faq details[open] summary::after { content: "−"; }
-.faq details p { color: var(--muted); margin-top: 10px; max-width: 70ch; }
-
-/* book */
-.book { background: var(--ink); color: var(--bg); border-radius: var(--r); padding: 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-.book h2 { font-size: clamp(30px, 4vw, 42px); }
-.book p { opacity: .75; margin-top: 12px; }
-.book .pick { justify-content: center; padding: 16px 18px; font-size: 16px; }
-.book .note { font-size: 13px; margin: 8px 0 16px; opacity: .6; }
-.book .note a { color: inherit; }
-.contact { display: grid; gap: 12px; }
-.contact .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent); border-radius: var(--r); }
-.contact .row a { color: inherit; text-decoration: none; font: 500 17px var(--mono); }
-.contact .row .what { font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; opacity: .6; flex: 1 0 auto; text-align: right; }
-.copy { font: 500 12px var(--mono); border: 1px solid currentColor; background: transparent; color: inherit; border-radius: var(--r); padding: 4px 8px; cursor: pointer; opacity: .8; }
-
-/* the offer, exactly */
-.offer-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 12px; }
-.yesno { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: grid; gap: 14px; align-content: start; }
-.yesno ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.yesno li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; font-size: 15px; }
-.yesno li::before { font: 500 14px/1.6 var(--mono); }
-.yesno.yes li::before { content: "+"; color: var(--ok); }
-.yesno.no li::before { content: "–"; color: var(--muted); }
-.yesno.no li { color: var(--muted); }
-.helpers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.helper { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 22px; display: grid; gap: 12px; align-content: start; min-width: 0; }
-.helper h3 { font-size: 19px; letter-spacing: -.02em; }
-.helper dl { margin: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; font-size: 15px; }
-.helper dt { font: 500 11px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
-.helper dd { margin: 0; color: var(--muted); }
-.helper dd.now { color: var(--ink); }
-.ctrl { justify-self: start; font: 500 12px var(--mono); padding: 5px 9px; border-radius: var(--r); background: var(--accent-soft); color: var(--accent); }
-.ctrl.alone { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok); }
-.instant { margin-top: 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); overflow: hidden; }
-.instant > div { padding: 24px; display: grid; gap: 8px; align-content: start; }
-.instant > div + div { border-left: 1px solid var(--line); }
-.instant b { font: 500 34px/1 var(--mono); letter-spacing: -.02em; color: var(--accent); font-variant-numeric: tabular-nums; }
-.instant p { color: var(--muted); font-size: 15px; }
-.offer-note { margin-top: 14px; font: 12px/1.5 var(--mono); color: var(--muted); }
-
-/* small extras: live clock, spotlight, reveal, week glow */
-.clock { font: 500 12px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.clock .colon { animation: blink 1s steps(2, start) infinite; }
-@media (hover: hover) {
-  .spot { position: relative; isolation: isolate; }
-  .spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .25s; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); }
-  .spot:hover::before { opacity: 1; }
-  .spot:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
-}
-.rv { opacity: 0; transform: translateY(18px); }
-.rv.on { opacity: 1; transform: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
-.week.after .cell.h { box-shadow: 0 0 10px -2px var(--accent); }
-.btn { transition: transform .15s ease, filter .15s ease, border-color .15s ease; }
-.btn:active { transform: scale(.97); }
-.calc .result .big, .calc .result .hrs { transition: color .2s; }
-
-footer { padding-block: 40px 56px; font-size: 13px; color: var(--muted); }
-footer .in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; }
-footer a { color: inherit; }
-
-@media (max-width: 960px) {
-  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .clock { display: none; }
-}
-@media (max-width: 860px) {
-  .hero .in, .problem, .get, .calc, .phone, .book, .about, .offer-top, .helpers { grid-template-columns: minmax(0, 1fr); }
-  .hero { padding-top: 72px; }
-  .hero .in { padding-bottom: 64px; gap: 40px; }
-  .aura { width: 380px; height: 380px; right: -120px; top: 72%; }
-  .coord.c2 { display: none; }
-  .instant { grid-template-columns: minmax(0, 1fr); }
-  .instant > div + div { border-left: 0; border-top: 1px solid var(--line); }
-  .helper dl { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-  .helper dd + dt { margin-top: 8px; }
-  .promise { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .wa { justify-self: start; }
-  .top nav a.link { display: none; }
-}
-@media (max-width: 600px) {
-  :root { --gut: 16px; }
-  .sec { padding-block: 72px; }
-  .hero { padding-block: 48px 72px; }
-  .grid3, .grid2, .prices, .steps { grid-template-columns: minmax(0, 1fr); }
-  .book { padding: 28px 20px; }
-  .top .btn .long { display: none; }
-  .contact .row .what { text-align: left; flex-basis: 100%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ray, .beam, .live::before, .plan .status::after, .clock .colon { animation: none !important; }
-  .ray { display: none; }
-  .hero h1 .w, .glass { animation: none !important; }
-  .tk-track { animation: none; flex-wrap: wrap; width: auto; }
-  .tk-track .tk-group[aria-hidden] { display: none; }
-  .rv { opacity: 1; transform: none; }
-}
-</style>
+<link rel="stylesheet" href="/site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -482,7 +175,6 @@ footer a { color: inherit; }
   <div class="in">
     <a class="logo" href="/de/" aria-label="Hourlo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 336 96"><path d="M5.0,9.0V95.0M5.0,70A25,25 0 0 1 55.0,70V95.0M76,70A25,25 0 1 1 126,70A25,25 0 1 1 76,70M147.0,45.0V70A25,25 0 0 0 197.0,70M197.0,45.0V95.0M218.0,95.0V45.0M218.0,70A25,25 0 0 1 243.0,45M260.0,9.0V95.0" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="306" cy="70" r="25" fill="none" stroke="currentColor" stroke-width="10"/><path d="M306,70V53.5A16.5,16.5 0 0 1 322.5,70Z" style="fill:var(--accent)"/></svg></a>
     <nav>
-      <span class="clock" id="clock" aria-hidden="true"></span>
       <a class="link" href="#offer"><span data-l="en">The offer</span><span data-l="de">Angebot</span></a>
       <a class="link" href="#how"><span data-l="en">How it works</span><span data-l="de">So läuft es</span></a>
       <a class="link" href="#prices"><span data-l="en">Prices</span><span data-l="de">Preise</span></a>
@@ -498,59 +190,63 @@ footer a { color: inherit; }
 
 <main>
 
-<!-- HERO -->
-<section class="hero">
-  <div class="h-grid" aria-hidden="true"></div>
-  <div class="ray r1" aria-hidden="true"></div><div class="ray r2" aria-hidden="true"></div><div class="ray r3" aria-hidden="true"></div>
-  <div class="aura" aria-hidden="true"></div>
-  <span class="coord c1" aria-hidden="true">52.488° N · 13.338° E</span>
+<!-- HERO: 08:00, the start of the working day -->
+<section class="hero" data-t="08:00">
+  <span class="coord c1" aria-hidden="true">08:00 · BERLIN · 52.488° N 13.338° E</span>
   <span class="coord c2" aria-hidden="true">HOURLO / <span data-l="en">TIME AUDIT</span><span data-l="de">ZEIT-CHECK</span></span>
   <div class="in">
     <div>
       <span class="eyebrow" data-l="en">For teams of 5 to 50 · Berlin and remote</span>
       <span class="eyebrow" data-l="de">Für Betriebe mit 5 bis 50 Leuten · Berlin und per Video</span>
-      <h1 data-l="en">Get your team's hours back.</h1>
-      <h1 data-l="de">Holen Sie sich die Stunden Ihres Teams zurück.</h1>
+      <h1 data-l="en">Get your team's <em>hours back.</em></h1>
+      <h1 data-l="de">Holen Sie sich die <em>Stunden</em> Ihres Teams zurück.</h1>
       <p class="lead" data-l="en">One conversation finds the office work that eats your week. You get a two-page plan in hours and euros, and I build the first fix inside the tools you already use.</p>
       <p class="lead" data-l="de">Ein Gespräch zeigt, welche Büroarbeit Ihre Woche frisst. Sie bekommen einen Plan auf zwei Seiten, in Stunden und Euro, und den ersten Helfer richte ich in Ihren eigenen Programmen ein.</p>
       <div class="ctas">
         <a class="btn primary" href="https://calendly.com/anton-hourlo/kennenlernen" target="_blank" rel="noopener"><span data-l="en">Book the free 15 minutes</span><span data-l="de">15 Minuten kostenlos sprechen</span></a>
-        <a class="btn ghost" href="/sample-plan.html"><span data-l="en">See a sample plan</span><span data-l="de">Beispiel-Plan ansehen</span></a>
+        <a class="btn ghost" data-l="en" href="mailto:anton@hourlo.co?subject=Free%20first%20look&amp;body=Hi%20Anton%2C%0A%0AWe%20are%20a%20(trade)%20with%20(number)%20people.%0AMost%20of%20our%20office%20time%20goes%20into%3A%20%0A%0A"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1"/><path d="M2 4l6 5 6-5"/></svg>Free first look by email</a>
+        <a class="btn ghost" data-l="de" href="mailto:anton@hourlo.co?subject=Erste%20Einsch%C3%A4tzung&amp;body=Hallo%20Anton%2C%0A%0Awir%20sind%20eine%20(Branche)%20mit%20(Zahl)%20Leuten.%0ADie%20meiste%20B%C3%BCrozeit%20geht%20bei%20uns%20in%3A%20%0A%0A"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.75" y="3.25" width="12.5" height="9.5" rx="1"/><path d="M2 4l6 5 6-5"/></svg>Erste Einschätzung per Mail</a>
       </div>
-      <p class="fine" data-l="en">Time audit €290 · money back if the plan doesn't deliver</p>
-      <p class="fine" data-l="de">Zeit-Check 290 € · Geld zurück, wenn der Plan nicht hält, was er verspricht</p>
+      <p class="hint" data-l="en">No call needed: write two lines about your week and get a written first look within 24 hours.</p>
+      <p class="hint" data-l="de">Ohne Telefonat: zwei Zeilen über Ihre Woche schreiben, innerhalb von 24 Stunden kommt eine schriftliche Einschätzung.</p>
+      <ul class="receipt">
+        <li data-l="en"><span><b>Time audit €290</b> for the first 3 teams, then €390</span></li>
+        <li data-l="de"><span><b>Zeit-Check 290 €</b> für die ersten 3 Betriebe, danach 390 €</span></li>
+        <li data-l="en"><span><b>Money back</b> if the plan doesn't show three real time leaks</span></li>
+        <li data-l="de"><span><b>Geld zurück</b>, wenn der Plan nicht drei echte Zeitfresser belegt</span></li>
+        <li data-l="en"><span><b>Nothing worth automating?</b> The plan says so, and you pay nothing.</span></li>
+        <li data-l="de"><span><b>Lohnt sich nichts?</b> Dann steht das im Plan, und Sie zahlen nichts.</span></li>
+      </ul>
     </div>
 
-    <div class="glass"><div class="plan" id="scan" aria-label="Sample plan">
-      <div class="beam" aria-hidden="true"></div>
-      <div class="ph"><span class="label" data-l="en">Time audit · plan</span><span class="label" data-l="de">Zeit-Check · Plan</span><span class="live" aria-hidden="true">LIVE</span></div>
-      <div class="row"><span data-l="en">Same tenant questions by email</span><span data-l="de">Dieselben Mieterfragen per Mail</span><b><span class="count" data-to="6.0">6.0</span> <span data-l="en">h/wk</span><span data-l="de">Std./Wo.</span></b></div>
-      <div class="row"><span data-l="en">Chasing incomplete damage reports</span><span data-l="de">Unvollständigen Schadenmeldungen hinterher</span><b><span class="count" data-to="4.5">4.5</span> <span data-l="en">h/wk</span><span data-l="de">Std./Wo.</span></b></div>
-      <div class="row"><span data-l="en">Invoices typed in twice</span><span data-l="de">Rechnungen doppelt abgetippt</span><b><span class="count" data-to="3.0">3.0</span> <span data-l="en">h/wk</span><span data-l="de">Std./Wo.</span></b></div>
+    <div class="tcard" id="scan" aria-label="Sample time sheet">
+      <div class="hd"><span class="label" data-l="en">Time audit · time sheet</span><span class="label" data-l="de">Zeit-Check · Stundenzettel</span><span class="label">Nr. 0001</span></div>
+      <div class="cols"><span></span><span data-l="en">Task</span><span data-l="de">Aufgabe</span><span data-l="en">h/week</span><span data-l="de">Std./Wo.</span></div>
+      <div class="row"><span class="tick" style="--i:0">✓</span><span data-l="en">Same tenant questions by email</span><span data-l="de">Dieselben Mieterfragen per Mail</span><b class="count" data-to="6.0">6.0</b></div>
+      <div class="row"><span class="tick" style="--i:1">✓</span><span data-l="en">Chasing incomplete damage reports</span><span data-l="de">Unvollständigen Schadenmeldungen hinterher</span><b class="count" data-to="4.5">4.5</b></div>
+      <div class="row"><span class="tick" style="--i:2">✓</span><span data-l="en">Invoices typed in twice</span><span data-l="de">Rechnungen doppelt abgetippt</span><b class="count" data-to="3.0">3.0</b></div>
       <div class="tot"><span data-l="en">Found per week</span><span data-l="de">Gefunden pro Woche</span><b><span class="count" data-to="13.5">13.5</span> <span data-l="en">h</span><span data-l="de">Std.</span></b></div>
       <div class="euro"><span data-l="en">What it costs a year at €40 an hour</span><span data-l="de">Kosten im Jahr bei 40 € pro Stunde</span><b>€24,840</b></div>
-      <div class="status" id="scan-status" aria-hidden="true"></div>
       <span class="ex" data-l="en">Sample: an invented property management firm with 9 people</span>
       <span class="ex" data-l="de">Beispiel: eine erfundene Hausverwaltung mit 9 Leuten</span>
-    </div></div>
+      <div class="stamp" aria-hidden="true"><span data-l="en">3 time leaks found</span><span data-l="de">3 Zeitfresser gefunden</span><small>Hourlo · <span data-l="en">counted, not guessed</span><span data-l="de">gezählt, nicht geschätzt</span></small></div>
+    </div>
   </div>
-  <div class="ticker">
-    <div class="tk-track" id="tk-track">
-      <div class="tk-group">
-        <span data-l="en">Tax advisers</span><span data-l="de">Steuerberatung</span><i>·</i>
-        <span data-l="en">Law offices</span><span data-l="de">Kanzleien</span><i>·</i>
-        <span data-l="en">Property management</span><span data-l="de">Hausverwaltung</span><i>·</i>
-        <span data-l="en">Trades and workshops</span><span data-l="de">Handwerk und Werkstätten</span><i>·</i>
-        <span data-l="en">Practices</span><span data-l="de">Praxen</span><i>·</i>
-        <span data-l="en">Catering and events</span><span data-l="de">Catering und Events</span><i>·</i>
-        <span data-l="en">Cleaning and moving firms</span><span data-l="de">Reinigung und Umzug</span><i>·</i>
-      </div>
+  <div class="trades">
+    <div class="in">
+      <span class="k" data-l="en">Made for</span><span class="k" data-l="de">Gemacht für</span>
+      <span data-l="en">Tax advisers</span><span data-l="de">Steuerberatung</span>
+      <span data-l="en">Law offices</span><span data-l="de">Kanzleien</span>
+      <a href="/de/hausverwaltung/"><span data-l="en">Property management</span><span data-l="de">Hausverwaltung</span> →</a>
+      <span data-l="en">Trades and workshops</span><span data-l="de">Handwerk und Werkstätten</span>
+      <span data-l="en">Practices</span><span data-l="de">Praxen</span>
+      <span data-l="en">Catering and events</span><span data-l="de">Catering und Events</span>
     </div>
   </div>
 </section>
 
 <!-- PROBLEM + WEEK -->
-<section class="sec band" id="problem">
+<section class="sec band" id="problem" data-t="09:00">
   <div class="in problem">
     <div>
       <div class="sec-head">
@@ -591,7 +287,7 @@ footer a { color: inherit; }
 </section>
 
 <!-- THE OFFER, EXACTLY -->
-<section class="sec" id="offer">
+<section class="sec" id="offer" data-t="10:00">
   <div class="in">
     <div class="sec-head">
       <span class="label" data-l="en">The offer, exactly</span><span class="label" data-l="de">Das Angebot, genau</span>
@@ -692,7 +388,7 @@ footer a { color: inherit; }
 </section>
 
 <!-- WHO IT'S FOR -->
-<section class="sec band" id="who">
+<section class="sec band" id="who" data-t="11:00">
   <div class="in">
     <div class="sec-head">
       <span class="label" data-l="en">Who it's for</span><span class="label" data-l="de">Für wen</span>
@@ -702,7 +398,7 @@ footer a { color: inherit; }
     <div class="grid3">
       <div class="card spot"><span class="label" data-l="en">Tax advisers</span><span class="label" data-l="de">Steuerberatung</span><h3 data-l="en">Receipts that arrive late and in pieces</h3><h3 data-l="de">Belege, die spät und stückweise kommen</h3><p data-l="en">Reminders to clients, sorting what came in, the same questions in tax season.</p><p data-l="de">Erinnerungen an Mandanten, Eingänge sortieren, dieselben Fragen in der Saison.</p></div>
       <div class="card spot"><span class="label" data-l="en">Law offices</span><span class="label" data-l="de">Kanzleien</span><h3 data-l="en">New cases that start with a messy email</h3><h3 data-l="de">Neue Mandate, die mit einer wirren Mail beginnen</h3><p data-l="en">Pulling out names and dates, asking for missing documents, keeping deadlines in view.</p><p data-l="de">Namen und Fristen herausziehen, fehlende Unterlagen anfordern, Termine im Blick behalten.</p></div>
-      <div class="card spot"><span class="label" data-l="en">Property management</span><span class="label" data-l="de">Hausverwaltung</span><h3 data-l="en">Tenants asking the same things</h3><h3 data-l="de">Mieter, die dasselbe fragen</h3><p data-l="en">Emails and calls on repeat, damage reports that are only complete after the third reminder.</p><p data-l="de">Mails und Anrufe in Dauerschleife, Schadenmeldungen, die erst beim dritten Nachfragen vollständig sind.</p></div>
+      <div class="card spot"><span class="label" data-l="en">Property management</span><span class="label" data-l="de">Hausverwaltung</span><h3 data-l="en">Tenants asking the same things</h3><h3 data-l="de">Mieter, die dasselbe fragen</h3><p data-l="en">Emails and calls on repeat, damage reports that are only complete after the third reminder.</p><p data-l="de">Mails und Anrufe in Dauerschleife, Schadenmeldungen, die erst beim dritten Nachfragen vollständig sind.</p><a class="go" href="/de/hausverwaltung/"><span data-l="en">The page for property managers (German) →</span><span data-l="de">Die Seite für Hausverwaltungen →</span></a></div>
       <div class="card spot"><span class="label" data-l="en">Trades and workshops</span><span class="label" data-l="de">Handwerk und Werkstätten</span><h3 data-l="en">From enquiry to quote takes too long</h3><h3 data-l="de">Von der Anfrage zum Angebot dauert es zu lange</h3><p data-l="en">Photos, measurements and addresses scattered across WhatsApp, then typed again for the invoice.</p><p data-l="de">Fotos, Maße und Adressen verstreut über WhatsApp, dann für die Rechnung noch einmal abgetippt.</p></div>
       <div class="card spot"><span class="label" data-l="en">Practices</span><span class="label" data-l="de">Praxen</span><h3 data-l="en">The phone rings during every appointment</h3><h3 data-l="de">Das Telefon klingelt in jedem Termin</h3><p data-l="en">Booking, moving and reminding, plus forms that come back half filled in.</p><p data-l="de">Termine vergeben, verschieben, erinnern, und Formulare, die halb ausgefüllt zurückkommen.</p></div>
       <div class="card spot"><span class="label" data-l="en">Catering and events</span><span class="label" data-l="de">Catering und Events</span><h3 data-l="en">Party enquiries with half the details</h3><h3 data-l="de">Feier-Anfragen mit der Hälfte der Angaben</h3><p data-l="en">Asking for the missing ones, writing quotes, following up. The Christmas enquiries are arriving now.</p><p data-l="de">Nachfragen, Angebote schreiben, nachhalten. Die Weihnachtsanfragen kommen genau jetzt.</p></div>
@@ -711,7 +407,7 @@ footer a { color: inherit; }
 </section>
 
 <!-- WHAT YOU GET -->
-<section class="sec" id="plan">
+<section class="sec" id="plan" data-t="12:00">
   <div class="in get">
     <div>
       <div class="sec-head">
@@ -748,7 +444,7 @@ footer a { color: inherit; }
 </section>
 
 <!-- CALCULATOR -->
-<section class="sec band" id="calc">
+<section class="sec band" id="calc" data-t="13:00">
   <div class="in">
     <div class="sec-head">
       <span class="label" data-l="en">Your numbers</span><span class="label" data-l="de">Ihre Zahlen</span>
@@ -776,7 +472,7 @@ footer a { color: inherit; }
 </section>
 
 <!-- HOW IT WORKS -->
-<section class="sec" id="how">
+<section class="sec" id="how" data-t="14:00">
   <div class="in">
     <div class="sec-head">
       <span class="label" data-l="en">How it works</span><span class="label" data-l="de">So läuft es</span>
@@ -794,7 +490,7 @@ footer a { color: inherit; }
 </section>
 
 <!-- PRICES + PROMISE -->
-<section class="sec band" id="prices">
+<section class="sec band" id="prices" data-t="15:00">
   <div class="in">
     <div class="sec-head">
       <span class="label" data-l="en">Prices</span><span class="label" data-l="de">Preise</span>
@@ -805,9 +501,11 @@ footer a { color: inherit; }
       <div class="price main spot">
         <span class="tag" data-l="en">Founding offer · first 3 teams</span><span class="tag" data-l="de">Gründungsangebot · die ersten 3 Betriebe</span>
         <span class="label" data-l="en">Time audit</span><span class="label" data-l="de">Zeit-Check</span>
-        <span class="amt">€290 <s>€790</s></span>
-        <p data-l="en">One-off. Then €390, later €790. Fully credited against your first month if you continue.</p>
-        <p data-l="de">Einmalig. Danach 390 €, später 790 €. Machen Sie weiter, wird der Betrag voll mit dem ersten Monat verrechnet.</p>
+        <span class="amt">€290</span>
+        <div class="ladder"><span class="now" data-l="en">Teams 1 to 3 · €290</span><span class="now" data-l="de">Betrieb 1 bis 3 · 290 €</span><span data-l="en">then €390</span><span data-l="de">danach 390 €</span><span data-l="en">later €790</span><span data-l="de">später 790 €</span></div>
+        <div class="seats"><i></i><i></i><i></i><span data-l="en">3 of 3 founding places open</span><span data-l="de">3 von 3 Gründungsplätzen frei</span></div>
+        <p data-l="en">One-off. Fully credited against your first month if you continue.</p>
+        <p data-l="de">Einmalig. Machen Sie weiter, wird der Betrag voll mit dem ersten Monat verrechnet.</p>
       </div>
       <div class="price spot">
         <span class="tag" data-l="en">Optional</span><span class="tag" data-l="de">Freiwillig</span>
@@ -830,7 +528,7 @@ footer a { color: inherit; }
 </section>
 
 <!-- PHONE ADD-ON -->
-<section class="sec" id="phone">
+<section class="sec" id="phone" data-t="15:30">
   <div class="in phone">
     <div class="sec-head" style="margin-bottom:0">
       <span class="label" data-l="en">Add-on · Hourlo Phone</span><span class="label" data-l="de">Zusatz · Hourlo Telefon</span>
@@ -857,7 +555,7 @@ footer a { color: inherit; }
 </section>
 
 <!-- PRIVACY -->
-<section class="sec band" id="privacy">
+<section class="sec band" id="privacy" data-t="16:00">
   <div class="in">
     <div class="sec-head">
       <span class="label" data-l="en">Your data</span><span class="label" data-l="de">Ihre Daten</span>
@@ -874,10 +572,10 @@ footer a { color: inherit; }
 </section>
 
 <!-- ABOUT -->
-<section class="sec" id="about">
+<section class="sec" id="about" data-t="16:30">
   <div class="in about">
     <img src="/img/anton.jpg" width="640" height="800" alt="Anton Küppers" loading="lazy">
-    <div class="txt">
+    <div class="txt" data-stamp>
       <span class="label" data-l="en">Who's behind it</span><span class="label" data-l="de">Wer dahintersteht</span>
       <h2 style="font-size:32px" data-l="en">Hi, I'm Anton.</h2>
       <h2 style="font-size:32px" data-l="de">Hallo, ich bin Anton.</h2>
@@ -893,7 +591,7 @@ footer a { color: inherit; }
 </section>
 
 <!-- FAQ -->
-<section class="sec band" id="faq">
+<section class="sec band" id="faq" data-t="16:45">
   <div class="in">
     <div class="sec-head">
       <span class="label">FAQ</span>
@@ -912,24 +610,38 @@ footer a { color: inherit; }
   </div>
 </section>
 
-<!-- BOOK -->
-<section class="sec band" id="book" style="padding-top:0">
-  <div class="in">
-    <div class="book">
-      <div>
-        <span class="label" style="color:inherit;opacity:.6" data-l="en">Free · 15 minutes · no obligation</span>
-        <span class="label" style="color:inherit;opacity:.6" data-l="de">Kostenlos · 15 Minuten · unverbindlich</span>
-        <h2 data-l="en">Tell me where your week goes.</h2>
-        <h2 data-l="de">Erzählen Sie mir, wo Ihre Woche hingeht.</h2>
-        <p data-l="en">Pick a time that suits you, weekdays 10 to 13, by video call. Prefer to write or call? That works too. You get a written first look within 24 hours.</p>
-        <p data-l="de">Wählen Sie einen Termin, der Ihnen passt, werktags 10 bis 13 Uhr per Videocall. Lieber schreiben oder anrufen? Geht genauso. Ihre erste Einschätzung bekommen Sie innerhalb von 24 Stunden.</p>
-      </div>
-      <div class="contact">
-        <a class="btn primary pick" href="https://calendly.com/anton-hourlo/kennenlernen" target="_blank" rel="noopener"><span data-l="en">Pick a time</span><span data-l="de">Termin wählen</span></a>
+<!-- FEIERABEND: 17:00, the end of the working day. Always night. -->
+<section class="night" id="book" data-t="17:00">
+  <div class="in close">
+    <div>
+      <span class="label" data-l="en">Feierabend · home on time</span><span class="label" data-l="de">Feierabend · pünktlich</span>
+      <div class="clockface" aria-hidden="true">17:00</div>
+      <h2 data-l="en">Tell me where your week goes.</h2>
+      <h2 data-l="de">Erzählen Sie mir, wo Ihre Woche hingeht.</h2>
+      <p class="sub" data-l="en">So your team goes home at five, and the busywork stays done. Three ways to start, all free.</p>
+      <p class="sub" data-l="de">Damit Ihr Team pünktlich Feierabend macht und der Kleinkram erledigt bleibt. Drei Wege zum Start, alle kostenlos.</p>
+    </div>
+    <div class="ways">
+      <div class="way main">
+        <span class="t" data-l="en">Book 15 minutes</span><span class="t" data-l="de">15 Minuten buchen</span>
+        <p data-l="en">Video call, weekdays 10 to 13. You tell me where the week goes.</p>
+        <p data-l="de">Per Video, werktags 10 bis 13 Uhr. Sie erzählen, wo die Woche hingeht.</p>
+        <div class="act"><a class="btn primary" href="https://calendly.com/anton-hourlo/kennenlernen" target="_blank" rel="noopener"><span data-l="en">Pick a time</span><span data-l="de">Termin wählen</span></a></div>
         <p class="note" data-l="en">Opens Calendly, a booking service. Details in the <a href="/datenschutz.html">privacy notice</a>.</p>
         <p class="note" data-l="de">Öffnet Calendly, einen Buchungsdienst. Mehr dazu im <a href="/datenschutz.html">Datenschutz</a>.</p>
-        <div class="row"><a id="c-wa" href="https://wa.me/4915229325796">+49 152 2932 5796</a><button class="copy" type="button" data-copy="c-wa">Copy</button><span class="what">WhatsApp · <span data-l="en">phone</span><span data-l="de">Telefon</span></span></div>
-        <div class="row"><a id="c-mail" href="mailto:anton@hourlo.co">anton@hourlo.co</a><button class="copy" type="button" data-copy="c-mail">Copy</button><span class="what">E-Mail</span></div>
+      </div>
+      <div class="way">
+        <span class="t" data-l="en">Free first look by email</span><span class="t" data-l="de">Erste Einschätzung per Mail</span>
+        <p data-l="en">No call needed. Write two lines about your team and your week. A written first look comes back within 24 hours.</p>
+        <p data-l="de">Ohne Telefonat. Schreiben Sie zwei Zeilen über Ihr Team und Ihre Woche. Innerhalb von 24 Stunden kommt eine schriftliche Einschätzung zurück.</p>
+        <div class="act"><a class="num" id="c-mail" href="mailto:anton@hourlo.co">anton@hourlo.co</a><button class="copy" type="button" data-copy="c-mail"><span data-l="en">Copy</span><span data-l="de">Kopieren</span></button><a class="btn ghost" data-l="en" href="mailto:anton@hourlo.co?subject=Free%20first%20look&amp;body=Hi%20Anton%2C%0A%0AWe%20are%20a%20(trade)%20with%20(number)%20people.%0AMost%20of%20our%20office%20time%20goes%20into%3A%20%0A%0A">Write the email</a><a class="btn ghost" data-l="de" href="mailto:anton@hourlo.co?subject=Erste%20Einsch%C3%A4tzung&amp;body=Hallo%20Anton%2C%0A%0Awir%20sind%20eine%20(Branche)%20mit%20(Zahl)%20Leuten.%0ADie%20meiste%20B%C3%BCrozeit%20geht%20bei%20uns%20in%3A%20%0A%0A">Mail schreiben</a></div>
+      </div>
+      <div class="way">
+        <span class="t" data-l="en">Call me</span><span class="t" data-l="de">Rufen Sie an</span>
+        <p data-l="en">Weekdays 10 to 13. Outside those hours, a WhatsApp message works too.</p>
+        <p data-l="de">Werktags 10 bis 13 Uhr. Außerhalb dieser Zeit gern per WhatsApp.</p>
+        <div class="act"><a class="num" id="c-tel" href="tel:+4915229325796">+49 152 2932 5796</a><button class="copy" type="button" data-copy="c-tel"><span data-l="en">Copy</span><span data-l="de">Kopieren</span></button><a href="https://wa.me/4915229325796">WhatsApp</a></div>
+        <p class="callnow" id="callnow" aria-live="off"></p>
       </div>
     </div>
   </div>
@@ -1021,110 +733,14 @@ footer a { color: inherit; }
     document.getElementById('o-pay-de').textContent = wk + (wk === 1 ? ' Woche' : ' Wochen');
     wh.textContent = num(weekEl.classList.contains('after') ? 4 : 13.5, 1);
     document.querySelectorAll('.count').forEach(function (el) { el.textContent = num(+el.getAttribute('data-to'), 1); });
-    document.querySelector('.plan .euro b').textContent = euro(24840);
+    document.querySelector('.tcard .euro b').textContent = euro(24840);
     document.querySelectorAll('[data-n]').forEach(function (el) { el.textContent = num(+el.getAttribute('data-n'), +(el.getAttribute('data-d') || 0)); });
   }
   [cp, ch, cr].forEach(function (el) { el.addEventListener('input', fmtCalc); });
 
-  // Hero headline: each word fades in (CSS does the motion)
-  document.querySelectorAll('.hero h1').forEach(function (h) {
-    h.innerHTML = h.textContent.split(' ').map(function (w, i) { return '<span class="w" style="--i:' + i + '">' + w + '</span>'; }).join(' ');
-  });
-
-  // Ticker: a second copy of the list makes the loop seamless
-  var tk = document.getElementById('tk-track'), g2 = tk.firstElementChild.cloneNode(true);
-  g2.setAttribute('aria-hidden', 'true'); tk.appendChild(g2);
-
   setLang('de');
-
-  // Hero card: a scan passes over the plan, each task appears with its hours, the total counts up
-  var scan = document.getElementById('scan'), status = document.getElementById('scan-status');
-  var rows = scan.querySelectorAll('.row'), totEl = scan.querySelector('.tot .count');
-  var lines = {
-    en: ['walking through real cases…', 'counting minutes per task…', 'turning hours into euros…'],
-    de: ['echte Fälle durchgehen…', 'Minuten pro Aufgabe zählen…', 'Stunden in Euro umrechnen…']
-  };
-  function doneLine() { return root.lang === 'de' ? num(13.5, 1) + ' Std. pro Woche gefunden' : num(13.5, 1) + ' h a week found'; }
-  var scanDone = false;
-  function tween(ms, fn) {
-    return new Promise(function (res) {
-      var t0 = null;
-      requestAnimationFrame(function step(t) {
-        if (!t0) t0 = t;
-        if (scanDone) return res();
-        var p = Math.min((t - t0) / ms, 1);
-        fn(1 - Math.pow(1 - p, 3));
-        if (p < 1) requestAnimationFrame(step); else res();
-      });
-    });
-  }
-  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  async function runScan() {
-    scan.classList.add('pending', 'scanning');
-    scanDone = false;
-    rows.forEach(function (r) { var c = r.querySelector('.count'); if (c) c.textContent = num(0, 1); });
-    totEl.textContent = num(0, 1);
-    var sum = 0;
-    for (var i = 0; i < rows.length; i++) {
-      status.textContent = lines[root.lang][i];
-      await wait(600);
-      rows[i].classList.add('on');
-      let c = rows[i].querySelector('.count'), v = +c.getAttribute('data-to'), base = sum;
-      tween(650, function (k) { c.textContent = num(v * k, 1); totEl.textContent = num(base + v * k, 1); });
-      sum += v;
-      await wait(350);
-    }
-    await wait(450);
-    rows.forEach(function (r) { var c = r.querySelector('.count'); if (c) c.textContent = num(+c.getAttribute('data-to'), 1); });
-    scanDone = true;
-    totEl.textContent = num(13.5, 1);
-    scan.classList.remove('pending', 'scanning');
-    status.textContent = doneLine();
-  }
-  status.textContent = doneLine();
-  document.getElementById('l-en').addEventListener('click', function () { if (!scan.classList.contains('pending')) status.textContent = doneLine(); });
-  document.getElementById('l-de').addEventListener('click', function () { if (!scan.classList.contains('pending')) status.textContent = doneLine(); });
-  if (!reduce) setTimeout(runScan, 700);
-
-  // Live Berlin time in the top bar
-  var clock = document.getElementById('clock');
-  function tick() {
-    try {
-      var p = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }).format(new Date()).split(':');
-      clock.innerHTML = p[0] + '<span class="colon">:</span>' + p[1] + ' · Berlin';
-    } catch (e) { clock.hidden = true; }
-  }
-  tick(); setInterval(tick, 15000);
-
-  // Sections below the first screen glide in as they arrive. Everything is visible without this.
-  if (!reduce && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('main > .sec > .in').forEach(function (el) {
-      if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add('rv'); io.observe(el); }
-    });
-  }
-
-  // Cards glow softly where the pointer is
-  document.querySelectorAll('.spot').forEach(function (el) {
-    el.addEventListener('pointermove', function (e) {
-      var r = el.getBoundingClientRect();
-      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-
-  // Copy buttons
-  document.querySelectorAll('.copy').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var el = document.getElementById(b.getAttribute('data-copy'));
-      var done = function () { b.textContent = '✓'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
-      if (navigator.clipboard) navigator.clipboard.writeText(el.textContent).then(done, function () { window.getSelection().selectAllChildren(el); });
-      else window.getSelection().selectAllChildren(el);
-    });
-  });
 })();
 </script>
+<script src="/site.js"></script>
 </body>
 </html>

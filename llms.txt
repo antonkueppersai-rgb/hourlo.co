@@ -7,7 +7,8 @@
 - **Time audit (Zeit-Check), €290** founding price for the first 3 teams, then €390, later €790. One 45 to 60 minute call about real cases, then a two-page plan: task table, the three biggest time savers in hours and euros, an approval map, the first step and an honest 90-day estimate. Money back if the plan doesn't deliver. No logins or passwords needed.
 - **Monthly help, from €490.** One helper built every two weeks, inside Google or Microsoft 365, email, WhatsApp Business and booking tools. The €290 counts toward the first month. Cancel any month. First helper within 14 days of the go, or the first month is free.
 - A helper is a small automation with AI where it helps: it reads, sorts, fills in and drafts, and the team checks. Messages to customers stay drafts until the owner decides otherwise.
-- Free first: a 15-minute intro call and a written first look within 24 hours.
+- Free first: a 15-minute intro call, or no call at all: email two lines about the team and get a written first look within 24 hours.
+- If nothing is worth automating, the plan says so and the audit costs nothing.
 
 ## Who it is for
 
@@ -21,8 +22,10 @@ Everything runs in the client's own accounts. A data processing agreement (Art. 
 
 - [Website (English)](https://hourlo.co/)
 - [Website (Deutsch)](https://hourlo.co/de/)
+- [For property management firms (Hausverwaltung, German)](https://hourlo.co/de/hausverwaltung/)
 - [Sample plan](https://hourlo.co/sample-plan.html)
 - [Zeit-Zettel, free time log (PDF, German)](https://hourlo.co/zeit-zettel.pdf)
 - [Book a free 15-minute call](https://calendly.com/anton-hourlo/kennenlernen)
 - Email: anton@hourlo.co
+- Phone: +49 152 2932 5796, weekdays 10 to 13 Berlin time
 - [Impressum](https://hourlo.co/impressum.html)
